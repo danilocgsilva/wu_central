@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Dict, List
 from programatic_x.named_tuples.Coordinate import Coordinate
 from programatic_x.named_tuples.XYsize import XYsize
+from programatic_x.typed_dict.RegionSpanSize import RegionSpanSize
 from wu_central.enums.MovingTemplate import MovingTemplate
 from wu_central.typed_dict.Template import Template
 from programatic_x.ScreenHint import ScreenHint
@@ -113,7 +114,16 @@ class PickLastContactedContacts:
             suffix += 1
 
         region = (int(center.x - to_left), int(center.y - to_top), to_left + to_right, to_top + to_bottom)
-        ScreenHint.showCaptureRegion(region)
+        typed_region = RegionSpanSize(
+            left=region[0],
+            top=region[1],
+            width=region[2],
+            height=region[3]
+        )
+        
+        # ScreenHint.showCaptureRegion(region)
+        ScreenHint.showRectangularRegion(typed_region)
+        
         pyautogui.screenshot(region=region).save(screenshot_path)
         print(f"Screenshot saved to: {screenshot_path}")
         return screenshot_path

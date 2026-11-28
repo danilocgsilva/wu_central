@@ -5,3 +5,4 @@ wu_central/interfaces/__pycache__/*
 print_screens/*
 wu_central/enums/__pycache__/*
 wu_central/typed_dict/__pycache__/*
+active_tests/__pycache__/*
