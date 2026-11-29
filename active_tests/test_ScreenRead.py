@@ -1,5 +1,6 @@
 import argparse
 from wu_central.ScreenRead import ScreenRead
+from programatic_x.typed_dict.RegionSpanSize import RegionSpanSize
 
 def parse_arguments():
     parser = argparse.ArgumentParser(

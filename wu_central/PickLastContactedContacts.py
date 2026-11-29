@@ -10,6 +10,7 @@ from wu_central.enums.MovingTemplate import MovingTemplate
 from wu_central.typed_dict.Template import Template
 from programatic_x.ScreenHint import ScreenHint
 from wu_central.exception.WhatsAppWindowDesktopNotFound import WhatsAppWindowDesktopNotFound
+from wu_central.ScreenRead import ScreenRead
 
 class PickLastContactedContacts:
     def pick(self, lasting_contact_name: str):
@@ -28,7 +29,10 @@ class PickLastContactedContacts:
                 y=center_to_first_contact.y + contact_index * 76
             )
             self._contactPrintScreen(contact_center, template)
-            self._calculateContactTextRegion(contact_center)
+            region_span_size = self._calculateContactTextRegion(contact_center)
+            screen_read = ScreenRead()
+            result_read = screen_read.readByRegionSpanSize(region_span_size, "por")
+            print(result_read)
             
     def seeOpennedWhatsApp(self):
         wu_images = [
@@ -137,9 +141,9 @@ class PickLastContactedContacts:
         typed_region = RegionSpanSize(
             left=left,
             top=top,
-            width=250,
+            width=190,
             height=30
         )
         
         ScreenHint.showRectangularRegion(typed_region)
-        return RegionSpanSize
+        return typed_region
