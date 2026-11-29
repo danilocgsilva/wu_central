@@ -10,7 +10,8 @@ from wu_central.enums.MovingTemplate import MovingTemplate
 from wu_central.typed_dict.Template import Template
 from programatic_x.ScreenHint import ScreenHint
 from wu_central.exception.WhatsAppWindowDesktopNotFound import WhatsAppWindowDesktopNotFound
-from wu_central.ScreenRead import ScreenRead
+from wu_central.ContactRegionWorks import ContactRegionWorks
+from programatic_x.ScreenRead import ScreenRead
 
 class PickLastContactedContacts:
     def pick(self, lasting_contact_name: str):
@@ -138,11 +139,14 @@ class PickLastContactedContacts:
     def _calculateContactTextRegion(self, coordinate: Coordinate) -> RegionSpanSize:
         left = int(coordinate.x) - 10
         top = int(coordinate.y) - 25
+        
+        contactRegionWorks = ContactRegionWorks()
+        
         typed_region = RegionSpanSize(
             left=left,
             top=top,
-            width=190,
-            height=30
+            width=contactRegionWorks.contactNameWidth,
+            height=contactRegionWorks.contactNameHeight
         )
         
         ScreenHint.showRectangularRegion(typed_region)
