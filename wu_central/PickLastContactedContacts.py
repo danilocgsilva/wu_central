@@ -22,7 +22,6 @@ class PickLastContactedContacts:
         scale = center_size_scale[2]
         center_found = center_size_scale[0]
 
-        # template = MovingTemplate.WITH_LOCKED_AND_ARCHIVED.value
         template = MovingTemplate.SLIM.value
         center_to_first_contact = self._moveToFirstContact(scale, center_found, template)
 
@@ -32,6 +31,7 @@ class PickLastContactedContacts:
                 y=center_to_first_contact.y + contact_index * 76
             )
             self._contactPrintScreen(contact_center, template)
+            self._calculateContactTextRegion(contact_center)
         
     def _getImageIconWindowCenter(
         self
@@ -121,9 +121,20 @@ class PickLastContactedContacts:
             height=region[3]
         )
         
-        # ScreenHint.showCaptureRegion(region)
         ScreenHint.showRectangularRegion(typed_region)
         
         pyautogui.screenshot(region=region).save(screenshot_path)
         print(f"Screenshot saved to: {screenshot_path}")
         return screenshot_path
+    
+    def _calculateContactTextRegion(self, coordinate: Coordinate):
+        left = int(coordinate.x) - 10
+        top = int(coordinate.y) - 15
+        typed_region = RegionSpanSize(
+            left=left,
+            top=top,
+            width=200,
+            height=40
+        )
+        
+        ScreenHint.showRectangularRegion(typed_region)
