@@ -5,22 +5,25 @@ from programatic_x.typed_dict.RegionSpanSize import RegionSpanSize
 from programatic_x.ScreenHint import ScreenHint
 
 class ScreenRead:
-    def read(self, left=380, top=285, width=100, height=30, lang="eng") -> str:
+    def readByDirectValues(self, left=380, top=285, width=100, height=30, lang="eng") -> str:
+        region_dict = RegionSpanSize({
+            "left": left,
+            "top": top,
+            "width": width,
+            "height": height
+        })
+        
+        self.readByRegionSpanSize(region_dict, lang)
+    
+    def readByRegionSpanSize(self, regionSpanSize: RegionSpanSize, lang="eng"):
         pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
-
+        
         with mss.mss() as sct:           
-            region_dict = RegionSpanSize({
-                "left": left,
-                "top": top,
-                "width": width,
-                "height": height
-            })
-            
             screen_hint = ScreenHint()
-            screen_hint.blinkRegion(region_dict)
+            screen_hint.blinkRegion(regionSpanSize)
             
             left, top, width, height = \
-                region_dict["left"], region_dict["top"], region_dict["width"], region_dict["height"]
+                regionSpanSize["left"], regionSpanSize["top"], regionSpanSize["width"], regionSpanSize["height"]
             
             shot = sct.grab({
                 "left": left,

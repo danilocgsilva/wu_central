@@ -23,5 +23,5 @@ if __name__ == "__main__":
     
     left, top, width, height, language = parse_arguments()
     screen_read = ScreenRead()
-    string_read = screen_read.read(left, top, width, height, language)
+    string_read = screen_read.readByDirectValues(left, top, width, height, language)
     print(string_read)

@@ -131,14 +131,15 @@ class PickLastContactedContacts:
         print(f"Screenshot saved to: {screenshot_path}")
         return screenshot_path
     
-    def _calculateContactTextRegion(self, coordinate: Coordinate):
+    def _calculateContactTextRegion(self, coordinate: Coordinate) -> RegionSpanSize:
         left = int(coordinate.x) - 10
         top = int(coordinate.y) - 25
         typed_region = RegionSpanSize(
             left=left,
             top=top,
-            width=200,
+            width=250,
             height=30
         )
         
         ScreenHint.showRectangularRegion(typed_region)
+        return RegionSpanSize
