@@ -10,7 +10,7 @@ from wu_central.enums.MovingTemplate import MovingTemplate
 from wu_central.typed_dict.Template import Template
 from programatic_x.ScreenHint import ScreenHint
 from wu_central.exception.WhatsAppWindowDesktopNotFound import WhatsAppWindowDesktopNotFound
-from wu_central.ContactRegionWorks import ContactRegionWorks
+from wu_central.visuals.ContactRegionWorks import ContactRegionWorks
 from programatic_x.ScreenRead import ScreenRead
 
 class PickLastContactedContacts:
@@ -18,6 +18,8 @@ class PickLastContactedContacts:
         self._contactRegionWorks = ContactRegionWorks()
     
     def pick(self, lasting_contact_name: str):
+        screen_read = ScreenRead()
+
         valid_center_size = self.getSingleValidCenter()
             
         image_name, center_size_scale = next(iter(valid_center_size.items()))
@@ -30,13 +32,23 @@ class PickLastContactedContacts:
         for contact_index in range(4):
             contact_center = Coordinate(
                 x=center_to_first_contact.x,
-                y=center_to_first_contact.y + contact_index * 76
+                y=center_to_first_contact.y + contact_index * self._contactRegionWorks.nextNormalContactMoveY
             )
             self._contactPrintScreen(contact_center, template)
-            region_span_size = self._calculateContactTextRegion(contact_center)
-            screen_read = ScreenRead()
-            result_read = screen_read.readByRegionSpanSize(region_span_size, "por")
-            print(result_read)
+
+            region_span_contact_name = self._contactRegionWorks.getTextRegionFromCenter(contact_center)
+            ScreenHint.blinkRegion(region_span_contact_name)
+            reading_text = screen_read.readByRegionSpanSize(region_span_contact_name, "por+eng")
+            print(reading_text)
+
+            region_span_contact_time = self._contactRegionWorks.getTimeRegionFromCenter(contact_center)
+            # ScreenHint.blinkRegion(region_span_contact_time)
+            reading_time = screen_read.readByRegionSpanSize(region_span_contact_time, "por+eng")
+            print(reading_time)
+            reading_time = screen_read.readByRegionSpanSize(region_span_contact_time, "por+eng")
+            print(reading_time)
+            reading_time = screen_read.readByRegionSpanSize(region_span_contact_time, "por+eng")
+            print(reading_time)
             
     def seeOpennedWhatsApp(self):
         wu_images = [
@@ -138,17 +150,3 @@ class PickLastContactedContacts:
         pyautogui.screenshot(region=region).save(screenshot_path)
         print(f"Screenshot saved to: {screenshot_path}")
         return screenshot_path
-    
-    def _calculateContactTextRegion(self, coordinate: Coordinate) -> RegionSpanSize:
-        left = int(coordinate.x) - 10
-        top = int(coordinate.y) - 25
-        
-        typed_region = RegionSpanSize(
-            left=left,
-            top=top,
-            width=self.contactRegionWorks.contactNameWidth,
-            height=self.contactRegionWorks.contactNameHeight
-        )
-        
-        ScreenHint.showRectangularRegion(typed_region)
-        return typed_region
