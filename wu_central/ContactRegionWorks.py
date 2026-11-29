@@ -6,3 +6,8 @@ class ContactRegionWorks:
     @property
     def contactNameHeight(self) -> int:
         return 30
+
+    @property
+    def nextNormalContactMoveY(self) -> int:
+        return 76
+    

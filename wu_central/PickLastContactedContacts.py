@@ -14,6 +14,9 @@ from wu_central.ContactRegionWorks import ContactRegionWorks
 from programatic_x.ScreenRead import ScreenRead
 
 class PickLastContactedContacts:
+    def __init__(self):
+        self._contactRegionWorks = ContactRegionWorks()
+    
     def pick(self, lasting_contact_name: str):
         valid_center_size = self.getSingleValidCenter()
             
@@ -140,13 +143,11 @@ class PickLastContactedContacts:
         left = int(coordinate.x) - 10
         top = int(coordinate.y) - 25
         
-        contactRegionWorks = ContactRegionWorks()
-        
         typed_region = RegionSpanSize(
             left=left,
             top=top,
-            width=contactRegionWorks.contactNameWidth,
-            height=contactRegionWorks.contactNameHeight
+            width=self.contactRegionWorks.contactNameWidth,
+            height=self.contactRegionWorks.contactNameHeight
         )
         
         ScreenHint.showRectangularRegion(typed_region)
