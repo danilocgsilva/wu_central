@@ -12,12 +12,12 @@ from programatic_x.ScreenHint import ScreenHint
 
 class PickLastContactedContacts:
     def pick(self, lasting_contact_name: str):
-        centers_and_sizes = self._getImageIconWindowCenter()
-        print(centers_and_sizes)
+        centers_and_sizes = self.seeOpennedWhatsApp()
         valid_center_size = self._filterImageIconWindowCenter(centers_and_sizes)
 
         if not valid_center_size:
             raise RuntimeError("No valid image center and size were found.")
+
         image_name, center_size_scale = next(iter(valid_center_size.items()))
         scale = center_size_scale[2]
         center_found = center_size_scale[0]
@@ -32,10 +32,8 @@ class PickLastContactedContacts:
             )
             self._contactPrintScreen(contact_center, template)
             self._calculateContactTextRegion(contact_center)
-        
-    def _getImageIconWindowCenter(
-        self
-    ) -> Dict[str, tuple[List[Coordinate], List[XYsize], float]]:
+            
+    def seeOpennedWhatsApp(self):
         wu_images = [
             ("WhatsApp_1.5x_window_icon.png", 1.5),
             ("WhatsApp_dark_1.5x_window_icon.png", 1.5),
@@ -129,7 +127,7 @@ class PickLastContactedContacts:
     
     def _calculateContactTextRegion(self, coordinate: Coordinate):
         left = int(coordinate.x) - 10
-        top = int(coordinate.y) - 15
+        top = int(coordinate.y) - 25
         typed_region = RegionSpanSize(
             left=left,
             top=top,
