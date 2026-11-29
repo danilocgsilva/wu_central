@@ -1,0 +1,2 @@
+class WhatsAppWindowDesktopNotFound(Exception):
+    pass

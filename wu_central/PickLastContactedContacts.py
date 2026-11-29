@@ -9,15 +9,12 @@ from programatic_x.typed_dict.RegionSpanSize import RegionSpanSize
 from wu_central.enums.MovingTemplate import MovingTemplate
 from wu_central.typed_dict.Template import Template
 from programatic_x.ScreenHint import ScreenHint
+from wu_central.exception.WhatsAppWindowDesktopNotFound import WhatsAppWindowDesktopNotFound
 
 class PickLastContactedContacts:
     def pick(self, lasting_contact_name: str):
-        centers_and_sizes = self.seeOpennedWhatsApp()
-        valid_center_size = self._filterImageIconWindowCenter(centers_and_sizes)
-
-        if not valid_center_size:
-            raise RuntimeError("No valid image center and size were found.")
-
+        valid_center_size = self.getSingleValidCenter()
+            
         image_name, center_size_scale = next(iter(valid_center_size.items()))
         scale = center_size_scale[2]
         center_found = center_size_scale[0]
@@ -62,6 +59,15 @@ class PickLastContactedContacts:
             results[image_name] = (centers, dimensions, scale)
         
         return results
+    
+    def getSingleValidCenter(self):
+        centers_and_sizes = self.seeOpennedWhatsApp()
+        valid_center_size = self._filterImageIconWindowCenter(centers_and_sizes)
+
+        if not valid_center_size:
+            raise WhatsAppWindowDesktopNotFound("No valid image center and size were found.")
+        
+        return valid_center_size
 
     def _filterImageIconWindowCenter(
         self,
@@ -132,7 +138,7 @@ class PickLastContactedContacts:
             left=left,
             top=top,
             width=200,
-            height=40
+            height=30
         )
         
         ScreenHint.showRectangularRegion(typed_region)

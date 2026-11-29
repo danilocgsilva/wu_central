@@ -6,3 +6,4 @@ print_screens/*
 wu_central/enums/__pycache__/*
 wu_central/typed_dict/__pycache__/*
 active_tests/__pycache__/*
+wu_central/exception/__pycache__/*
