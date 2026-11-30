@@ -30,7 +30,7 @@ class ContactRegionWorks:
         return typed_region
 
     def getTimeRegionFromCenter(self, coordinate: Coordinate) -> RegionSpanSize:
-        left = int(coordinate.x) + self.width - 158
+        left = int(coordinate.x) + self.width - 148
         top = int(coordinate.y) - 20
         
         typed_region = RegionSpanSize(
