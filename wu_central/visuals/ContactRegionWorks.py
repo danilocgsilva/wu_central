@@ -17,7 +17,7 @@ class ContactRegionWorks:
         return 440
 
     def getTextRegionFromCenter(self, coordinate: Coordinate) -> RegionSpanSize:
-        left = int(coordinate.x) - 10
+        left = int(coordinate.x) - 2
         top = int(coordinate.y) - 25
         
         typed_region = RegionSpanSize(
