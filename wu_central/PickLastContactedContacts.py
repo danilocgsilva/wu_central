@@ -26,10 +26,10 @@ class PickLastContactedContacts:
         scale = center_size_scale[2]
         center_found = center_size_scale[0]
 
-        template = MovingTemplate.SLIM.value
+        template = MovingTemplate.WITH_LOCKED_AND_ARCHIVED.value
         center_to_first_contact = self._moveToFirstContact(scale, center_found, template)
 
-        for contact_index in range(4):
+        for contact_index in range(3):
             contact_center = Coordinate(
                 x=center_to_first_contact.x,
                 y=center_to_first_contact.y + contact_index * self._contactRegionWorks.nextNormalContactMoveY
@@ -37,18 +37,13 @@ class PickLastContactedContacts:
             self._contactPrintScreen(contact_center, template)
 
             region_span_contact_name = self._contactRegionWorks.getTextRegionFromCenter(contact_center)
-            ScreenHint.blinkRegion(region_span_contact_name)
             reading_text = screen_read.readByRegionSpanSize(region_span_contact_name, "por+eng")
             print(reading_text)
 
             region_span_contact_time = self._contactRegionWorks.getTimeRegionFromCenter(contact_center)
-            # ScreenHint.blinkRegion(region_span_contact_time)
             reading_time = screen_read.readByRegionSpanSize(region_span_contact_time, "por+eng")
             print(reading_time)
-            reading_time = screen_read.readByRegionSpanSize(region_span_contact_time, "por+eng")
-            print(reading_time)
-            reading_time = screen_read.readByRegionSpanSize(region_span_contact_time, "por+eng")
-            print(reading_time)
+
             
     def seeOpennedWhatsApp(self):
         wu_images = [

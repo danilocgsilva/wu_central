@@ -14,7 +14,7 @@ class ContactRegionWorks:
 
     @property
     def width(self) -> int:
-        return 581
+        return 440
 
     def getTextRegionFromCenter(self, coordinate: Coordinate) -> RegionSpanSize:
         left = int(coordinate.x) - 10
